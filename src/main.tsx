@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import NotFound from './404.tsx'
 
 // test the following urls for the following debug statements: 
 // http://localhost:5173/?date=2026-01-15 gives winter
@@ -29,6 +30,6 @@ document.documentElement.dataset.theme = 'dark'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {window.location.pathname === '/' ? <App /> : <NotFound />}
   </StrictMode>,
 )
