@@ -48,10 +48,11 @@ function App() {
       gsap.set(incoming, { autoAlpha: 0 })
       gsap.set(tiles, { scale: 0 })
 
+      // from key states the start of the wipe so end would be from the right side
       const tileStagger = {
         grid: [TILE_ROWS, TILE_COLS] as [number, number],
         axis: 'x' as const,
-        from: 'start' as const,
+        from: 'end' as const,
         amount: 0.4,
       }
 
@@ -74,7 +75,7 @@ function App() {
       wipesTriggerRef.current = wipes.scrollTrigger ?? null
       panelStepsRef.current = incoming.length
 
-      // Each wipe reshuffles tile colors, covers the screen left to right, swaps in the next panel, then clears left to right
+      // Each wipe reshuffles tile colors, covers the screen right to left, swaps in the next panel, then clears right to left
       incoming.forEach((panel) => {
         wipes
           .set(tiles, { backgroundColor: () => gsap.utils.random(palette) })

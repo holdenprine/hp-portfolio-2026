@@ -146,12 +146,12 @@
     pointer-events: none;
   }
 
-  /* Next sits on the left because the tile wipe brings each new panel in from the left */
+  /* Next sits on the right because the tile wipe brings each new panel in from the right */
   .panel-nav-next {
-    left: 1rem;
+    right: 1rem;
   }
 
   .panel-nav-prev {
-    right: 1rem;
+    left: 1rem;
   }
 }
